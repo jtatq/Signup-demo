@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Geotarget — New Advertiser Signup (Demo v3)</title>
+  <style>
+    :root{ --gold:#f4b400; --ink:#0b1020; --bg:#f5f7fb; --muted:#6b7280; --card:#ffffff; --border:#d1d5db; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--ink);}
+    .wrap{max-width:980px;margin:18px auto;padding:12px 14px 40px;}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .demo{background:#0f1a33;color:#fff;border-radius:14px;padding:6px 10px;font-weight:700;font-size:12px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 3px 10px rgba(10,13,26,.06);padding:18px;margin-top:10px}
+    .titlebar{background:var(--gold);border-radius:14px;padding:14px 16px;margin:8px 0 16px 0;text-align:center;font-weight:800;font-size:24px;color:#0a1628;letter-spacing:.3px}
+    .steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 10px}
+    .step{padding:6px 10px;border-radius:999px;border:1px solid var(--border);font-size:12px}
+    .step.active{background:#0b1020;color:#fff;border-color:#0b1020}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    label{font-size:12px;color:#111;font-weight:600}
+    input,select,textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px;background:#fff}
+    textarea{min-height:120px;white-space:pre-wrap}
+    .actions{display:flex;justify-content:space-between;margin-top:16px}
+    button{appearance:none;border:0;background:#0b1020;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+    button.secondary{background:#e5e7eb;color:#111}
+    .muted{color:#6b7280;font-size:12px}
+    .caps{text-transform:uppercase;font-size:12px;letter-spacing:.3px}
+    .hr{height:1px;background:#d1d5db;margin:12px 0}
+    .pill{background:#0f1a33;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+    .mt8{margin-top:8px} .mt16{margin-top:16px}
+    .small{font-size:12px;color:#6b7280}
+    .codebox{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;border:1px dashed #d1d5db;background:#fafafa;border-radius:12px;padding:10px}
+    .subtle{font-size:12px;color:#374151}
+    .sectionTitle{font-weight:800;margin:8px 0 6px 0}
+    .inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="demo">Demo • Not a legal contract</div></div>
+      <div class="muted">Modern signup flow (replaces DocuSign)</div>
+    </div>
+
+    <div class="card">
+      <div class="titlebar">New Advertiser Signup</div>
+      <div class="steps">
+        <div class="step active" id="s1pill">1. Business & Owner</div>
+        <div class="step" id="s2pill">2. Audience & Geofences</div>
+        <div class="step" id="s3pill">3. Plan & Payment</div>
+        <div class="step" id="s4pill">4. Terms & Signature</div>
+        <div class="step" id="s5pill">5. Review</div>
+      </div>
+
+      <!-- Step 1 -->
+      <section id="s1">
+        <div class="grid">
+          <div><label>Company Name</label><input id="company" placeholder="e.g., 310 Fitness" /></div>
+          <div><label>Business Category</label>
+            <select id="category">
+              <option value="" disabled selected>Select category</option>
+              <option>Insurance Agent (P&C)</option>
+              <option>Med Spa & Aesthetics</option>
+              <option>Gym & Fitness</option>
+              <option>Fitness</option>
+              <option>HVAC Contractor</option>
+              <option>Roofing Contractor</option>
+              <option>Plumbing Contractor</option>
+              <option>Landscape / Hardscape</option>
+              <option>Assisted Living / Memory Care</option>
+              <option>Auto Body</option>
+              <option>Preschool</option>
+            </select>
+          </div>
+          <div><label>Owner / Decision Maker</label><input id="owner" placeholder="Full name" /></div>
+          <div><label>Role / Title</label><input id="title" placeholder="Owner" /></div>
+          <div><label>Phone</label><input id="phone" placeholder="(555) 555-5555" /></div>
+          <div><label>Primary Email</label><input id="email1" placeholder="owner@email.com" /></div>
+          <div><label>Secondary Email (optional)</label><input id="email2" placeholder="ops@email.com" /></div>
+          <div><label>Business Address</label><input id="bizaddr" placeholder="Street, City, ST ZIP" /></div>
+          <div><label>Billing Address (optional)</label><input id="billaddr" placeholder="Street, City, ST ZIP" /></div>
+          <div><label>Website / Landing Page URL</label><input id="url" placeholder="https://example.com" /></div>
+        </div>
+        <div class="actions"><span></span><button onclick="goto(2)">Continue</button></div>
+      </section>
+
+      <!-- Step 2 (Audience & Geofences) -->
+      <section id="s2" style="display:none">
+        <div class="row"><div style="flex:1">
+          <label>Category Preset</label>
+          <select id="presetSelect"></select>
+          <div class="small mt8">Auto-fills demographic & interest targets for Page 3. You can edit below.</div>
+        </div></div>
+        <div class="mt8">
+          <label>Audience Details (Prefilled)</label>
+          <textarea id="audienceBox" placeholder="Audience preset will load here..."></textarea>
+        </div>
+        <div class="grid mt8">
+          <div>
+            <label>Geofence Locations (one per line)</label>
+            <textarea id="geofences" placeholder="Store
+Competitor A
+Competitor B
+Affluent Neighborhoods"></textarea>
+          </div>
+          <div>
+            <label>Additional Targeting Notes</label>
+            <textarea id="audNotes" placeholder="Any tweaks for this advertiser..."></textarea>
+          </div>
+        </div>
+        <div class="actions"><button class="secondary" onclick="goto(1)">Back</button><button onclick="goto(3)">Continue</button></div>
+      </section>
+
+      <!-- Step 3 (Plan & Payment) -->
+      <section id="s3" style="display:none">
+        <div class="sectionTitle">Plan</div>
+        <div class="row">
+          <div style="flex:1"><label>Monthly Ad Spend</label><input id="spend" value="$575" /><div class="small mt8">CPM tiers mirror your calculator; impressions auto-derive.</div></div>
+          <div style="flex:1"><label>Total Monthly Impressions</label><input id="impr" value="25,000" /></div>
+          <div style="flex:1"><label>Total People (5x/mo)</label><input id="people" value="5,000" /></div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="sectionTitle">Payment Schedule</div>
+        <div class="grid">
+          <div>
+            <label>One-Time Setup Fee</label>
+            <input id="setup" value="$695" />
+            <div class="small mt8 inline">
+              <label class="inline"><input type="radio" name="setupWhen" value="today" checked> Charge today</label>
+              <label class="inline"><input type="radio" name="setupWhen" value="onStart"> Charge on start date</label>
+            </div>
+          </div>
+          <div>
+            <label>Approx. Start Date</label>
+            <input id="startdate" type="date" />
+          </div>
+          <div>
+            <label>Billing Day (1–28)</label>
+            <select id="billday"></select>
+            <div class="small mt8">Monthly on this day; if a month is short, bill on last valid day.</div>
+          </div>
+          <div>
+            <label>First Monthly Charge</label>
+            <select id="firstCharge">
+              <option value="start">On start date</option>
+              <option value="nextCycle" selected>Next cycle on billing day</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt8 codebox subtle" id="scheduleSentence">Schedule will appear here…</div>
+
+        <div class="hr"></div>
+        <div class="grid">
+          <div>
+            <label>Payment Method (demo only)</label>
+            <select id="paymethod">
+              <option>Credit Card (demo)</option>
+              <option>ACH (demo)</option>
+              <option>PIF (demo)</option>
+            </select>
+          </div>
+          <div>
+            <label>Payment Notes</label>
+            <input id="paynotes" placeholder="e.g., charge on 23rd each month" />
+          </div>
+        </div>
+
+        <div class="small mt8">
+          Price protection through Month 13; automatic price adjustment of +5% effective Month 14.
+        </div>
+
+        <div class="actions"><button class="secondary" onclick="goto(2)">Back</button><button onclick="goto(4)">Continue</button></div>
+      </section>
+
+      <!-- Step 4 (Terms & Signature) -->
+      <section id="s4" style="display:none">
+        <div class="codebox" style="max-height:220px; overflow:auto; font-size:12px; line-height:1.35;">
+          <div class="caps">Summary of key terms (demo)</div>
+          <ul>
+            <li>Initial Term: 12 months, then month-to-month</li>
+            <li>Start date is approximate; Geotarget may adjust timing</li>
+            <li>Payments: per schedule; late fees may apply; contract non-cancellable during initial term</li>
+            <li>Ownership/licensing: video content owned by Geotarget; usage by inactive customers may require access fee</li>
+            <li>Automatic price adjustment: +5% effective Month 14</li>
+          </ul>
+          <div class="small">Full terms will display/hosted on your canonical URL in production.</div>
+        </div>
+        <div class="mt16">
+          <label><input type="checkbox" id="agree" /> I agree to the Terms & Conditions and authorize recurring payments as outlined in the Payment Schedule.</label>
+        </div>
+        <div class="grid mt16">
+          <div><label>Type Your Full Legal Name (Signature)</label><input id="sig" placeholder="Full name" /></div>
+          <div><label>Title</label><input id="sigTitle" placeholder="Owner" /></div>
+        </div>
+        <div class="actions"><button class="secondary" onclick="goto(3)">Back</button><button onclick="goto(5)">Review</button></div>
+      </section>
+
+      <!-- Step 5 -->
+      <section id="s5" style="display:none">
+        <div class="pill">Review</div>
+        <div class="mt8 small">This is a demo: clicking “Finish (Demo)” will generate a JSON confirmation below instead of charging a card or storing PII.</div>
+        <pre id="review" class="codebox" style="min-height:200px"></pre>
+        <div class="actions"><button class="secondary" onclick="goto(4)">Back</button><button onclick="finishDemo()">Finish (Demo)</button></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function setActive(step){
+      [1,2,3,4,5].forEach(i=>{
+        document.getElementById('s'+i).style.display = (i===step)?'block':'none';
+        document.getElementById('s'+i+'pill').classList.toggle('active', i===step);
+      });
+    }
+    function goto(step){
+      if(step===5) buildReview();
+      setActive(step);
+    }
+  </script>
+
+  <script>
+  const TIERS = Object.freeze([
+    {min:200,max:410,cpm:34.17},{min:411,max:420,cpm:33.60},{min:421,max:465,cpm:31.00},
+    {min:466,max:530,cpm:28.27},{min:531,max:575,cpm:26.14},{min:576,max:690,cpm:23.00},
+    {min:691,max:830,cpm:19.76},{min:831,max:880,cpm:19.13},{min:881,max:Infinity,cpm:18.83},
+  ]);
+  function parseNum(v){ const n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return Number.isFinite(n)?n:0; }
+  function fmtMoney(n){ return '$'+Math.round(n).toLocaleString(); }
+  function fmtInt(n){ return Math.round(n).toLocaleString(); }
+  function cpmForSpend(sp){ for(const t of TIERS){ if (sp>=t.min && sp<=t.max) return t.cpm; } return TIERS[0].cpm; }
+  function spendFromImpr(impr){
+    if (!impr || impr <= 0) return 0;
+    for (const tier of TIERS){
+      const maxImpr = tier.max === Infinity ? Infinity : Math.round((tier.max / tier.cpm) * 1000);
+      if (impr > maxImpr) continue;
+      const rawSpend = Math.round((impr / 1000) * tier.cpm);
+      const clamped = tier.max === Infinity ? Math.max(tier.min, rawSpend) : Math.min(tier.max, Math.max(tier.min, rawSpend));
+      return clamped;
+    }
+    const tail = TIERS[TIERS.length-1];
+    return Math.max(tail.min, Math.round((impr / 1000) * tail.cpm));
+  }
+  function recalcFromSpend(){
+    const spend=Math.max(0,parseNum(document.querySelector('#spend').value));
+    const cpm=cpmForSpend(spend);
+    const impr = Math.round((spend/cpm)*1000) || 0;
+    const people = Math.round(impr/5);
+    document.querySelector('#impr').value = fmtInt(impr);
+    document.querySelector('#people').value = fmtInt(people);
+  }
+  function recalcFromImpr(){
+    const impr=Math.max(0,Math.round(parseNum(document.querySelector('#impr').value)));
+    const spend=Math.round(spendFromImpr(impr));
+    const cpm=cpmForSpend(spend);
+    const normImpr=Math.round((spend/cpm)*1000);
+    const people=Math.round(normImpr/5);
+    document.querySelector('#spend').value = fmtMoney(spend);
+    document.querySelector('#impr').value = fmtInt(normImpr);
+    document.querySelector('#people').value = fmtInt(people);
+  }
+  function recalcFromPeople(){
+    const people=Math.max(0,Math.round(parseNum(document.querySelector('#people').value)));
+    const spend=Math.round(spendFromImpr(people*5));
+    const cpm=cpmForSpend(spend);
+    const normImpr=Math.round((spend/cpm)*1000);
+    const normPeople=Math.round(normImpr/5);
+    document.querySelector('#spend').value = fmtMoney(spend);
+    document.querySelector('#impr').value = fmtInt(normImpr);
+    document.querySelector('#people').value = fmtInt(normPeople);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('#spend').addEventListener('input', recalcFromSpend);
+    document.querySelector('#impr').addEventListener('input', recalcFromImpr);
+    document.querySelector('#people').addEventListener('input', recalcFromPeople);
+    const billday = document.getElementById('billday');
+    for (let d=1; d<=28; d++){ const opt=document.createElement('option'); opt.value=String(d); opt.textContent=String(d); billday.appendChild(opt); }
+    billday.value = '23';
+    ['setup','startdate','billday','firstCharge','spend'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateScheduleSentence);
+      document.getElementById(id).addEventListener('change', updateScheduleSentence);
+    });
+    document.getElementsByName('setupWhen').forEach(r => r.addEventListener('change', updateScheduleSentence));
+    updateScheduleSentence();
+  });
+  function ordinal(n){ n=Number(n); if(!Number.isFinite(n)) return String(n); const s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+  function scheduleSentence(){
+    const setupAmt = document.getElementById('setup').value || '$0';
+    const spend = document.getElementById('spend').value || '$0';
+    const start = document.getElementById('startdate').value;
+    const billday = document.getElementById('billday').value;
+    const first = document.getElementById('firstCharge').value;
+    let setupWhen = 'today';
+    document.getElementsByName('setupWhen').forEach(r=>{ if (r.checked) setupWhen = r.value; });
+    const setupText = setupWhen==='today' ? `Setup fee ${setupAmt} charged today` :
+                      (start ? `Setup fee ${setupAmt} charged on start date (${start})` : `Setup fee ${setupAmt} charged on start date`);
+    let firstMonthly;
+    if (first==='start'){
+      firstMonthly = start ? `First monthly charge ${spend} on start date (${start})` : `First monthly charge ${spend} on start date`;
+    } else {
+      firstMonthly = `First monthly charge ${spend} on the next ${ordinal(billday)} of the month after start`;
+    }
+    const recur = `Then ${spend} recurring monthly on the ${ordinal(billday)} thereafter. Price increases +5% effective Month 14.`;
+    return `${setupText}. ${firstMonthly}. ${recur}`;
+  }
+  function updateScheduleSentence(){ document.getElementById('scheduleSentence').textContent = scheduleSentence(); }
+  </script>
+
+  <script>
+  const AUDIENCE_PRESETS = {
+    "Insurance Agent (P&C)": {
+      geofence: "Store; Country Club communities; Family neighborhoods",
+      demo: "35-65; Homeowners; 1+ vehicles; Above-average HH income; All genders",
+      radius: "5-8 miles",
+      inMarket: ["Actively searching for auto, home, life, business insurance","Comparing coverage options"],
+      search: ["Best insurance agent near me","How much does home insurance cost?","Do I need life insurance?","Commercial insurance for small businesses"]
+    },
+    "Med Spa & Aesthetics": {
+      geofence: "Store; High-end fitness; Upscale cosmetic stores; High-end salons",
+      demo: "Women 25-55; Above-average HH income",
+      radius: "5-8 miles",
+      inMarket: ["In-market for Botox, fillers, laser hair removal, skin treatments","Anti-aging & wellness content engagement"],
+      search: ["Best med spa near me","Botox vs fillers – which lasts longer?","Laser hair removal cost"]
+    },
+    "Gym & Fitness": {
+      geofence: "Store; Health food & smoothie bars; Vitamin shops; Wellness clinics",
+      demo: "Men & Women 20-40 (adjust per gym type); Avg/Above-average income",
+      radius: "5-8 miles",
+      inMarket: ["Gym memberships, personal training, group fitness, weight loss","New movers seeking local gym"],
+      search: ["Best gym near me","Affordable gym memberships","Personal training near me"],
+      rich: `🎯 Predefined In-Market Audiences
+People in-market for gym memberships, personal training, group fitness, or weight loss solutions
+Athletes and fitness enthusiasts engaging with workout-related content
+New movers looking for a local gym
+
+🔍 Search Behavior (Recent Queries)
+"Best gym near me"
+"Affordable gym memberships"
+"Personal training near me"
+"How to lose weight fast"
+"Best fitness classes for beginners"
+"24-hour gyms in [city]"
+
+📅 Life Events Targeting
+New Movers (Searching for a new gym in their area)
+Just Engaged (Pre-wedding fitness goals)
+Just Married (Couples' fitness routines)
+Expecting a Baby (Prenatal and postpartum fitness)
+Recently Retired (Active aging and senior fitness)
+
+📱 Apps & Interests
+Apps: MyFitnessPal, Fitbit, Apple Health, Nike Training Club, Peloton, ClassPass
+Interests: health & wellness, weight training, HIIT, cardio, CrossFit, group fitness classes, meal prep, weight loss, before & after transformations; fitness apparel & equipment brands such as Lululemon, Gymshark, Nike, Adidas, Peloton
+Shopping Online: Gym memberships, fitness apparel, protein supplements, wearable fitness trackers
+
+💲Purchase History
+Frequent shoppers at sporting goods stores, fitness apparel & activewear stores, health & food supplement stores, wellness spas`
+    },
+    "HVAC Contractor": {
+      geofence: "Store; Higher-end neighborhoods (home age 10+); Home improvement stores",
+      demo: "Homeowners 35-65; Above-average HH income; Men & Women",
+      radius: "5-8 miles",
+      inMarket: ["AC repair/installation; energy-efficient upgrades"],
+      search: ["AC repair near me","How much does a new HVAC system cost?","HVAC maintenance plans"]
+    },
+    "Roofing Contractor": {
+      geofence: "Store; Neighborhoods with houses 10+ years",
+      demo: "Homeowners 35-65; Above-average HH income; Men & Women",
+      radius: "5-8 miles",
+      inMarket: ["Roof replacement; storm damage repair; inspections"],
+      search: ["Best roofing contractor near me","How much does a new roof cost?","Storm damage roof repair near me"]
+    },
+    "Plumbing Contractor": {
+      geofence: "Store; Neighborhoods with houses 10+ years",
+      demo: "Homeowners 35-65; Above-average HH income; Men & Women",
+      radius: "5-8 miles",
+      inMarket: ["Plumbing repairs; water heater services; pipe replacements"],
+      search: ["Best plumber near me","Emergency plumbing service near me","Water heater repair vs replacement"]
+    },
+    "Landscape / Hardscape": {
+      geofence: "Store; High-end residential; New home communities; Golf/Country clubs",
+      demo: "Homeowners 35-65; Above-average HH income; Men & Women",
+      radius: "5-8 miles",
+      inMarket: ["Landscape design; patio install; retaining walls; backyard transformations"],
+      search: ["Best landscaping company near me","Retaining wall vs fence – which is better?"]
+    },
+    "Assisted Living / Memory Care": {
+      geofence: "Store; Churches; Hospitals/geriatric clinics; Senior centers; Competitors",
+      demo: "Adult child 40-65; Parent 65+; Well above-average HH income; Women",
+      radius: "5-8 miles",
+      inMarket: ["Searching assisted living; long-term healthcare; estate planning"],
+      search: ["Best assisted living facility near me","Memory care vs assisted living – what’s the difference?"]
+    },
+    "Auto Body": {
+      geofence: "Store; ERs; Tow yards; PI attorneys; Competitors",
+      demo: "Vehicle owners 25-65; Avg income; Men & Women",
+      radius: "5-8 miles",
+      inMarket: ["Collision repair; dent removal; repainting; car detailing content"],
+      search: ["Best auto body shop near me","Collision repair near me"]
+    },
+    "Preschool": {
+      geofence: "Store; Pediatricians; Churches (if religious); Daycare/Montessori; Affluent neighborhoods",
+      demo: "Mothers; Age depends on school; Above/WAA HH income",
+      radius: "5-8 miles",
+      inMarket: ["Parents seeking preschool; early childhood education; expecting/new parents"],
+      search: ["Best preschool near me","What age should my child start preschool?"]
+    }
+  };
+  function presetToText(p){ return [`Primary Geofence: ${p.geofence}`,`Demographics: ${p.demo}`,`Radius: ${p.radius}`,`In-Market: ${(p.inMarket||[]).join('; ')}`,`Search: ${(p.search||[]).join('; ')}`].join('\n'); }
+  const presetSelect = document.querySelector('#presetSelect'); const categorySel = document.querySelector('#category');
+  function populatePresets(){ presetSelect.innerHTML=''; Object.keys(AUDIENCE_PRESETS).forEach(k=>{ const opt=document.createElement('option'); opt.textContent=k; opt.value=k; presetSelect.appendChild(opt); }); const alias=document.createElement('option'); alias.textContent='Fitness'; alias.value='Fitness'; presetSelect.appendChild(alias); }
+  function applyPreset(key){ if(key==='Fitness') key='Gym & Fitness'; const p=AUDIENCE_PRESETS[key]; if(!p) return; const text=p.rich?p.rich:presetToText(p); document.querySelector('#audienceBox').value=text; document.querySelector('#geofences').value=(p.geofence||'').split('; ').join('\n'); presetSelect.value=key; }
+  presetSelect.addEventListener('change', e=> applyPreset(e.target.value));
+  categorySel.addEventListener('change', e=> { let v=e.target.value; if(v==='Fitness') v='Gym & Fitness'; if(AUDIENCE_PRESETS[v]) applyPreset(v); });
+  document.addEventListener('DOMContentLoaded', ()=>{ populatePresets(); });
+  </script>
+
+  <script>
+  function buildReview(){
+    const setupWhen = Array.from(document.getElementsByName('setupWhen')).find(r=>r.checked)?.value || 'today';
+    const schedule = scheduleSentence();
+    const data = {
+      company: company.value, category: category.value, owner: owner.value, title: title.value,
+      phone: phone.value, email1: email1.value, email2: email2.value, bizaddr: bizaddr.value, billaddr: billaddr.value, url: url.value,
+      spend: spend.value, impressions: impr.value, people: people.value,
+      setup: setup.value, setupWhen, startdate: startdate.value, billingDay: billday.value, firstMonthly: firstCharge.value,
+      paymethod: paymethod.value, paynotes: paynotes.value,
+      scheduleSentence: schedule,
+      preset: presetSelect.value, audience: audienceBox.value, geofences: geofences.value.split('\n'), notes: audNotes.value,
+      agree: document.querySelector('#agree').checked, signature: sig.value, signatureTitle: sigTitle.value, signedAt: new Date().toISOString()
+    };
+    document.querySelector('#review').textContent = JSON.stringify(data, null, 2);
+  }
+  function finishDemo(){ alert('Demo complete. JSON confirmation shown above. In production, this would:\n1) Create a signed PDF + audit trail\n2) Charge/setup payment\n3) Trigger Welcome email + project kickoff'); }
+  </script>
+</body>
+</html>
